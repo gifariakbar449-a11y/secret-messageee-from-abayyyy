@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Talitaa Amirah</title>
+
+<style>
+:root{
+  --maroon:#7a1f3d;
+  --cream:#fff6ee;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  background:linear-gradient(180deg,var(--cream),#fdecef);
+  color:#3a3a3a;
+  overflow-x:hidden;
+}
+
+/* ===== INTRO VISUAL ===== */
+#intro{
+  position:fixed;
+  inset:0;
+  background:#0f0f14;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  animation:fadeOut 3s ease forwards;
+  animation-delay:3.5s;
+}
+
+.glow{
+  width:160px;
+  height:160px;
+  background:radial-gradient(circle,#ffd6e5,transparent 70%);
+  animation:pulse 2.4s infinite;
+}
+
+.intro-name{
+  margin-top:30px;
+  color:#fff;
+  font-size:2.5em;
+  letter-spacing:2px;
+  opacity:.9;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+/* ===== STARS ===== */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:.6;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.2;}
+  to{opacity:1;}
+}
+
+/* ===== PETALS ===== */
+.petal{
+  position:fixed;
+  top:-30px;
+  font-size:18px;
+  opacity:.7;
+  animation:fall 10s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:16px;
+  animation:floatUp 8s linear infinite;
+  opacity:.6;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:.8;}
+  to{transform:translateY(-120vh) scale(1.5);opacity:0;}
+}
+
+/* ===== CONTENT ===== */
+section{
+  min-height:100vh;
+  padding:80px 10%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1,h2{color:var(--maroon);}
+p{line-height:2;margin-top:16px;}
+
+.fade{opacity:0;transform:translateY(50px);transition:1.4s ease;}
+.fade.show{opacity:1;transform:translateY(0);}
+
+.heartbeat{animation:heartbeat 1.8s infinite;}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+}
+
+.opening{text-align:center;}
+
+.btn{
+  margin-top:40px;
+  padding:14px 30px;
+  border:none;
+  background:var(--maroon);
+  color:white;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.box{
+  background:#fff;
+  border-radius:22px;
+  padding:40px;
+  box-shadow:0 25px 45px rgba(0,0,0,.06);
+}
+
+.secret{text-align:center;}
+.lock{font-size:3em;margin-top:20px;cursor:pointer;}
+.hidden{display:none;}
+
+footer{text-align:center;padding:40px;font-size:.9em;color:#777;}
+
+/* ===== ENDING ===== */
+#ending{
+  height:100vh;
+  background:linear-gradient(180deg,transparent,#0f0f14);
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="glow"></div>
+  <h1 class="intro-name">Talitaa Amirah</h1>
+</div>
+
+<section class="opening fade">
+  <h1 class="heartbeat">Talitaa Amirah 🤍</h1>
+  <p>
+    Ini bukan sekadar website.<br>
+    Ini ruang kecil yang aku buat pelan-pelan,<br>
+    sambil mikir, sambil nyesel, sambil berharap kamu mau baca sampai akhir.
+  </p>
+  <button class="btn" onclick="scrollNext()">Masuk pelan-pelan</button>
+</section>
+
+<section class="fade box">
+  <h2>Untuk Kamu</h2>
+  <p>
+    Semua kata di sini ditulis tanpa buru-buru.
+    Karena perasaan juga nggak bisa dipaksa.
+  </p>
+</section>
+
+<section class="secret fade">
+  <h2>Ada Satu Hal Terakhir</h2>
+  <div class="lock" onclick="openSecret()">🔒</div>
+  <div id="secretContent" class="hidden">
+    <p>
+      Aku nggak minta apa-apa.
+      Aku cuma mau kamu tahu,
+      perasaan ini nyata.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Dibuat dengan hati yang menyesal, belajar, dan ingin berubah 🤍
+</footer>
+
+<div id="ending"></div>
+
+<script>
+/* FADE */
+const fades=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+  fades.forEach(f=>{
+    if(f.getBoundingClientRect().top<window.innerHeight-120){
+      f.classList.add('show');
+    }
+  });
+});
+
+/* SCROLL */
+function scrollNext(){
+  window.scrollTo({top:window.innerHeight,behavior:'smooth'});
+}
+
+/* SECRET */
+function openSecret(){
+  document.getElementById('secretContent').classList.remove('hidden');
+}
+
+/* STARS */
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDelay=Math.random()*2+'s';
+  document.body.appendChild(s);
+}
+
+/* PETALS */
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='petal';
+  p.innerText='🌸';
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(14+Math.random()*16)+'px';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),10000);
+},900);
+
+/* HEARTS */
+setInterval(()=>{
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerText='🤍';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(12+Math.random()*18)+'px';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},1000);
+
+/* ENDING VISUAL */
+let ended=false;
+window.addEventListener('scroll',()=>{
+  if(ended) return;
+  if(window.innerHeight+window.scrollY>=document.body.offsetHeight-5){
+    ended=true;
+    const e=document.createElement('div');
+    e.innerHTML='🤍';
+    e.style.position='fixed';
+    e.style.inset='0';
+    e.style.background='#0f0f14';
+    e.style.display='flex';
+    e.style.alignItems='center';
+    e.style.justifyContent='center';
+    e.style.fontSize='90px';
+    e.style.opacity='0';
+    e.style.transition='2s';
+    document.body.appendChild(e);
+    setTimeout(()=>e.style.opacity='1',200);
+  }
+});
+</script>
+
+</body>
+</html>
